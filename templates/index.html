@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>직원 이직 예측 서비스</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#f3f7fb;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+
+    width:450px;
+
+    margin:60px auto;
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:35px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#2c3e50;
+
+    margin-bottom:30px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    margin-bottom:6px;
+
+    font-weight:bold;
+
+    color:#444;
+
+}
+
+input,select{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    border:1px solid #ccc;
+
+    box-sizing:border-box;
+
+    font-size:15px;
+
+}
+
+button{
+
+    margin-top:25px;
+
+    width:100%;
+
+    padding:13px;
+
+    background:#4CAF50;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#43a047;
+
+}
+
+.result{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    color:#1565c0;
+
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>직원 이직 예측</h1>
+
+<form action="/predict" method="POST">
+
+<label>Age</label>
+<input type="number" name="Age" required>
+
+<label>Gender</label>
+<select name="Gender">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+<label>OverTime</label>
+<select name="OverTime">
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+</select>
+
+<label>Monthly Income</label>
+<input type="number" name="MonthlyIncome" required>
+
+<button type="submit">
+예측하기
+</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+{{ prediction }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
